@@ -1,0 +1,31 @@
+version: '3.0'
+
+services:
+  cma-cgm-service:
+    container_name: cma-cgm-service
+    image: sea_lines/cma_cgm_service
+    restart: always
+    env_file:
+      - .env
+    build:
+      context: .
+      dockerfile: Dockerfile
+    networks:
+      - app-network
+    ports:
+      - 1029:1029
+    logging:
+      driver: 'json-file'
+      options:
+        max-size: '50m'
+        max-file: 2
+    deploy:
+      resources:
+        limits:
+          cpus: '2'
+          memory: 2G
+
+networks:
+  app-network:
+    name: sea_lines
+    driver: bridge

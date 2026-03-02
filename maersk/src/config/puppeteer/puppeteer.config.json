@@ -1,0 +1,49 @@
+{
+  "browser": {
+    "args": [
+      "--disable-gpu",
+      "-–disable-plugins",
+      "-–disable-translate",
+      "--disable-sync",
+      "--disable-dev-shm-usage",
+      "--disable-setuid-sandbox",
+      "--no-first-run",
+      "--no-sandbox",
+      "--no-zygote",
+      "--disable-web-security",
+      "--start-maximized"
+    ]
+  },
+  "html": {
+    "selectors": {
+      "banner": {
+        "cookieAcceptBanner": ".coi-banner__accept"
+      },
+      "button": {
+        "search": ".track__search__button"
+      },
+      "input": {
+        "tracking": "#track-input"
+      }
+    },
+    "content": {
+      "containerInfo": {
+        "number": "[data-test=\"container-details-value\"]",
+        "type": "[data-test=\"container-type-value\"]",
+        "estimatedArrivalDate": "[data-test=\"container-eta-value\"]",
+        "lastLocation": "[data-test=\"last-location-value\"]",
+        "from": "dd.search-summary__dd.search-summary__dd--from[data-test=\"track-from-value\"]",
+        "to": "dd.search-summary__dd.search-summary__dd--to[data-test=\"track-to-value\"]"
+      },
+      "scheduleInfo": {
+        "scheduleList": "[data-test=\"transport-plan-list\"] > li",
+        "location": "[data-test=\"location-name\"] > strong",
+        "status": "[data-test=\"milestone\"] :nth-child(1)",
+        "date": "[data-test=\"milestone\"] :nth-child(3)"
+      },
+      "input": {
+        "shadowRoot": ">>> div[part=\"field\"]"
+      }
+    }
+  }
+}

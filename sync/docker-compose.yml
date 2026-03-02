@@ -1,0 +1,29 @@
+version: '3.0'
+
+services:
+  sea-lines-synchronizer:
+    container_name: sea-lines-synchronizer
+    image: sea_lines/sea_lines_synchronizer
+    restart: always
+    env_file:
+      - .env
+    build:
+      context: .
+      dockerfile: Dockerfile
+    networks:
+      - app-network
+    logging:
+      driver: 'json-file'
+      options:
+        max-size: '50m'
+        max-file: 2
+    deploy:
+      resources:
+        limits:
+          cpus: '2'
+          memory: 2G
+
+networks:
+  app-network:
+    name: sea_lines
+    driver: bridge

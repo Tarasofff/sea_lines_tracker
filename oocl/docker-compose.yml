@@ -1,0 +1,31 @@
+version: '3.0'
+
+services:
+  oocl-service:
+    container_name: oocl-service
+    image: sea_lines/oocl_service
+    restart: always
+    env_file:
+      - .env
+    build:
+      context: .
+      dockerfile: Dockerfile
+    networks:
+      - app-network
+    ports:
+      - 1044:1044
+    logging:
+      driver: 'json-file'
+      options:
+        max-size: '50m'
+        max-file: 2
+    deploy:
+      resources:
+        limits:
+          cpus: '1'
+          memory: 2G
+
+networks:
+  app-network:
+    name: sea_lines
+    driver: bridge

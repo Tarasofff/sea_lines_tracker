@@ -1,0 +1,45 @@
+import { NestFactory } from '@nestjs/core';
+import { AppModule } from './app/app.module';
+import { INestApplication } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
+import { seaLine } from './core/constants';
+import { TaskService } from './app/task/service/task.service';
+import { LogService } from './app/logger/service/log/log.service';
+
+const handleHostEnvironmentError = (app: INestApplication) => {
+  const logService = app.get<LogService>(LogService);
+
+  process.on('uncaughtException', (err) => {
+    logService.error(err, 'uncaughtException');
+  });
+
+  process.on('unhandledRejection', (err) => {
+    logService.error(err, 'unhandledRejection');
+  });
+};
+
+const setupNestApp = (app: INestApplication) => {
+  app.setGlobalPrefix(`/${seaLine}`);
+};
+
+const run = async (app: INestApplication): Promise<void> => {
+  const taskService = app.get<TaskService>(TaskService);
+
+  taskService.onAppBootstrap();
+};
+
+async function bootstrap() {
+  const app = await NestFactory.create(AppModule);
+
+  handleHostEnvironmentError(app);
+
+  const configService = app.get<ConfigService<any>>(ConfigService);
+  const port = configService.get('port');
+
+  await setupNestApp(app);
+
+  await app.listen(port);
+
+  run(app);
+}
+bootstrap();
